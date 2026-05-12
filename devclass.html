@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dev.Class — Learn to Build</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* =============================================
+       CSS VARIABLES — change colors here globally
+       ============================================= */
+    :root {
+      --mint:    #c8f5e0;
+      --peach:   #ffd9c8;
+      --lavender:#e2d4f7;
+      --lemon:   #fff4c2;
+      --sky:     #c2e8ff;
+      --coral:   #ff6b6b;
+      --ink:     #1a1a2e;
+      --slate:   #4a4a6a;
+      --white:   #ffffff;
+      --card-bg: #f9f9fd;
+      --border:  #e8e8f0;
+      --radius:  14px;
+      --shadow:  0 4px 24px rgba(0,0,0,.08);
+    }
+
+    /* =============================================
+       RESET & BASE
+       ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Space Mono', monospace; }
+
+    /* =============================================
+       HEADER / NAV
+       ============================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 2px solid var(--border);
+      padding: 0 5%;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    /* Institute logo text */
+    .logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--coral);
+    }
+
+    /* Nav links list */
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate);
+      font-weight: 500;
+      font-size: .95rem;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color .2s;
+    }
+
+    /* Underline hover effect */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: var(--coral);
+      transition: width .25s;
+    }
+    .nav-links a:hover { color: var(--coral); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Hamburger (hidden on desktop) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    /* =============================================
+       HERO / HOME SECTION
+       ============================================= */
+    #home {
+      padding: 80px 5% 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      min-height: 90vh;
+      background: linear-gradient(135deg, #fff 60%, var(--mint) 100%);
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-text h1 em {
+      font-style: normal;
+      color: var(--coral);
+    }
+
+    .hero-text p {
+      color: var(--slate);
+      font-size: 1.1rem;
+      max-width: 440px;
+      margin-bottom: 2rem;
+    }
+
+    /* Primary button */
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+
+    .btn-primary {
+      background: var(--coral);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255,107,107,.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--ink);
+      color: var(--ink);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    /* Hero banner image (SVG illustration placeholder) */
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-illustration {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4/3;
+      background: var(--lavender);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative code-window inside hero */
+    .code-window {
+      background: var(--ink);
+      border-radius: 12px;
+      width: 100%;
+      padding: 1rem 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: .8rem;
+      color: var(--mint);
+      line-height: 1.8;
+    }
+    .code-window .kw  { color: #ffb86c; }
+    .code-window .fn  { color: #8be9fd; }
+    .code-window .str { color: #f1fa8c; }
+
+    .hero-badge {
+      background: var(--white);
+      border-radius: 50px;
+      padding: .4rem 1rem;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--coral);
+      box-shadow: var(--shadow);
+    }
+
+    /* Welcome popup button */
+    #welcome-btn {
+      margin-top: 1rem;
+      background: var(--lemon);
+      color: var(--ink);
+      border-color: #e6d800;
+    }
+    #welcome-btn:hover {
+      background: #ffe900;
+      transform: translateY(-3px);
+    }
+
+    /* =============================================
+       SECTION SHARED STYLES
+       ============================================= */
+    section { padding: 80px 5%; }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: .75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: .5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--slate);
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* =============================================
+       ABOUT SECTION
+       ============================================= */
+    #about {
+      background: var(--card-bg);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* Stat cards */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--coral);
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-family: 'Space Mono', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--coral);
+    }
+
+    .stat-card p {
+      font-size: .85rem;
+      color: var(--slate);
+      margin-top: .3rem;
+    }
+
+    .about-text p { color: var(--slate); margin-bottom: 1rem; }
+
+    /* Feature chips */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 1.2rem;
+    }
+
+    .chip {
+      background: var(--mint);
+      color: var(--ink);
+      border-radius: 50px;
+      padding: .35rem .9rem;
+      font-size: .82rem;
+      font-weight: 500;
+    }
+
+    /* =============================================
+       COURSES SECTION
+       ============================================= */
+    #courses { background: var(--white); }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Individual course card */
+    .course-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Coloured top strip per card (set via inline style) */
+    .card-header {
+      padding: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    }
+
+    .card-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 0 1.4rem 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-body p {
+      color: var(--slate);
+      font-size: .9rem;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: .8rem;
+      color: var(--slate);
+      margin-bottom: 1rem;
+    }
+
+    .card-meta span { display: flex; align-items: center; gap: .3rem; }
+
+    .badge {
+      display: inline-block;
+      padding: .2rem .7rem;
+      border-radius: 50px;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+
+    .badge-beginner  { background: var(--mint);   color: #1a6e48; }
+    .badge-inter     { background: var(--lemon);  color: #7a6000; }
+    .badge-advanced  { background: var(--peach);  color: #8b3a00; }
+
+    .btn-card {
+      width: 100%;
+      padding: .65rem;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 600;
+      font-size: .88rem;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .btn-card:hover { background: var(--coral); transform: translateY(-2px); }
+
+    /* =============================================
+       CONTACT SECTION
+       ============================================= */
+    #contact { background: var(--card-bg); }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p { color: var(--slate); margin-bottom: 1.5rem; }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-bottom: 1rem;
+      font-size: .95rem;
+      color: var(--slate);
+    }
+
+    .info-icon {
+      width: 36px; height: 36px;
+      background: var(--lavender);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Form styling */
+    .contact-form {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: .88rem;
+      font-weight: 600;
+      margin-bottom: .4rem;
+      color: var(--ink);
+    }
+
+    /* Required asterisk */
+    .form-group label span { color: var(--coral); }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: .95rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: var(--card-bg);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(255,107,107,.15);
+    }
+
+    /* Error message shown below invalid fields */
+    .error-msg {
+      font-size: .8rem;
+      color: var(--coral);
+      margin-top: .3rem;
+      display: none; /* shown via JS */
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: .85rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--coral);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Space Mono', monospace;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+
+    .btn-submit:hover {
+      background: #e85555;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255,107,107,.35);
+    }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.6);
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: .88rem;
+    }
+
+    footer strong { color: var(--coral); }
+
+    /* =============================================
+       RESPONSIVE — MOBILE (max 768px)
+       ============================================= */
+    @media (max-width: 768px) {
+
+      /* Show hamburger, hide nav links by default */
+      .hamburger { display: flex; }
+
+      .nav-links {
+        display: none;           /* hidden until toggled */
+        flex-direction: column;
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: var(--white);
+        border-bottom: 2px solid var(--border);
+        padding: 1.2rem 5%;
+        gap: 1.2rem;
+        z-index: 99;
+      }
+
+      /* Class added by JS when hamburger clicked */
+      .nav-links.open { display: flex; }
+
+      /* Hero stacks vertically */
+      #home {
+        grid-template-columns: 1fr;
+        padding-top: 50px;
+        min-height: auto;
+      }
+
+      .hero-image { order: -1; }
+
+      /* About stacks vertically */
+      .about-grid { grid-template-columns: 1fr; }
+
+      /* Contact stacks vertically */
+      .contact-wrapper { grid-template-columns: 1fr; }
+
+      /* Courses grid single column */
+      .courses-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       ANIMATIONS
+       ============================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-text { animation: fadeUp .7s ease both; }
+    .hero-image { animation: fadeUp .7s .2s ease both; }
+
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       HEADER & NAVIGATION
+       ============================================= -->
+  <header>
+    <nav>
+      <!-- Institute name / logo -->
+      <a href="#home" class="logo">Dev<span>.Class</span></a>
+
+      <!-- Navigation menu -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Mobile hamburger button -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+
+  <!-- =============================================
+       HOME / HERO SECTION
+       ============================================= -->
+  <section id="home">
+
+    <div class="hero-text">
+      <p class="section-label">Welcome to Dev.Class</p>
+
+      <h1>Learn to <em>Code.</em><br/>Build Anything.</h1>
+
+      <p>
+        Beginner-friendly courses in web development, programming,
+        and software engineering — taught step by step, project by project.
+      </p>
+
+      <!-- CTA buttons -->
+      <a href="#courses" class="btn btn-primary">Explore Courses</a>
+      <a href="#about"   class="btn btn-outline">Learn More</a>
+
+      <!-- Interactive welcome button (JavaScript feature) -->
+      <br/>
+      <button class="btn btn-outline" id="welcome-btn" onclick="showWelcome()">
+        👋 Say Hello
+      </button>
+    </div>
+
+    <!-- Hero illustration / banner -->
+    <div class="hero-image">
+      <div class="hero-illustration">
+        <div class="hero-badge">⚡ 7+ Courses Available</div>
+        <!-- Fake code snippet for visual interest -->
+        <div class="code-window">
+          <div><span class="kw">const</span> <span class="fn">dev</span> = () =&gt; {</div>
+          <div>&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"Hello, World!"</span>;</div>
+          <div>};</div>
+          <div>&nbsp;</div>
+          <div><span class="fn">dev</span>(); <span style="color:#6272a4">// start learning</span></div>
+        </div>
+        <div class="hero-badge" style="background:var(--peach); color:#8b3a00;">🎓 School-Friendly Curriculum</div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- =============================================
+       ABOUT SECTION
+       ============================================= -->
+  <section id="about">
+
+    <p class="section-label">Who We Are</p>
+    <h2 class="section-title">Building the Next Generation of Developers</h2>
+
+    <div class="about-grid">
+
+      <!-- Text content -->
+      <div class="about-text">
+        <p>
+          <strong>Dev.Class</strong> is an online learning institute dedicated to helping
+          students — from absolute beginners to aspiring professionals — master
+          web and software development.
+        </p>
+        <p>
+          Our web development curriculum covers everything from writing your first
+          HTML tag to deploying full-stack applications. Each course is designed
+          with a hands-on, project-based approach so you learn by doing, not just reading.
+        </p>
+        <p>
+          Whether you want to build websites, create mobile apps, or dive into
+          data and backend systems — we have a clear learning path for you.
+        </p>
+
+        <!-- Feature chips -->
+        <div class="features">
+          <span class="chip">✅ Beginner Friendly</span>
+          <span class="chip">🎯 Project-Based</span>
+          <span class="chip">📱 Mobile-Ready</span>
+          <span class="chip">🔥 Industry Skills</span>
+          <span class="chip">💬 Community Support</span>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="stats">
+        <div class="stat-card">
+          <div class="num">7+</div>
+          <p>Courses Available</p>
+        </div>
+        <div class="stat-card">
+          <div class="num">500+</div>
+          <p>Students Enrolled</p>
+        </div>
+        <div class="stat-card">
+          <div class="num">100%</div>
+          <p>Free to Explore</p>
+        </div>
+        <div class="stat-card">
+          <div class="num">24/7</div>
+          <p>Access Anytime</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       COURSES SECTION
+       ============================================= -->
+  <section id="courses">
+
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Our Courses</h2>
+    <p class="section-sub">
+      Pick a language, start at your level, and build real projects along the way.
+    </p>
+
+    <!-- Course cards grid -->
+    <div class="courses-grid">
+
+      <!-- Card 1 — HTML & CSS -->
+      <div class="course-card">
+        <div class="card-header" style="background: var(--peach);">
+          <div class="card-icon">🌐</div>
+          <div>
+            <div class="card-title">HTML & CSS</div>
+            <span class="badge badge-beginner">Beginner</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Build the visual structure of any website. Learn HTML tags, CSS selectors, flexbox, grid, and responsive design.</p>
+          <div class="card-meta">
+            <span>⏱ 4 Weeks</span>
+            <span>📚 20 Lessons</span>
+          </div>
+          <button class="btn-card" onclick="enroll('HTML & CSS')">Enroll Now</button>
+        </div>
+      </div>
+
+      <!-- Card 2 — JavaScript -->
+      <div class="course-card">
+        <div class="card-header" style="background: var(--lemon);">
+          <div class="card-icon">⚡</div>
+          <div>
+            <div class="card-title">JavaScript</div>
+            <span class="badge badge-beginner">Beginner</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>The language of the web. Master variables, functions, DOM manipulation, events, and ES6+ modern syntax.</p>
+          <div class="card-meta">
+            <span>⏱ 6 Weeks</span>
+            <span>📚 30 Lessons</span>
+          </div>
+          <button class="btn-card" onclick="enroll('JavaScript')">Enroll Now</button>
+        </div>
+      </div>
+
+      <!-- Card 3 — Python -->
+      <div class="course-card">
+        <div class="card-header" style="background: var(--sky);">
+          <div class="card-icon">🐍</div>
+          <div>
+            <div class="card-title">Python</div>
+            <span class="badge badge-beginner">Beginner</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Perfect first language. Learn Python syntax, data types, loops, functions, and build mini-projects.</p>
+          <div class="card-meta">
+            <span>⏱ 5 Weeks</span>
+            <span>📚 25 Lessons</span>
+          </div>
+          <button class="btn-card" onclick="enroll('Python')">Enroll Now</button>
+        </div>
+      </div>
+
+      <!-- Card 4 — React -->
+      <div class="course-card">
+        <div class="card-header" style="background: var(--mint);">
+          <div class="card-icon">⚛️</div>
+          <div>
+            <div class="card-title">React.js</div>
+            <span class="badge badge-inter">Intermediate</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Build modern, interactive UIs using components, hooks, state management, and React Router.</p>
+          <div class="card-meta">
+            <span>⏱ 8 Weeks</span>
+            <span>📚 36 Lessons</span>
+          </div>
+          <button class="btn-card" onclick="enroll('React.js')">Enroll Now</button>
+        </div>
+      </div>
+
+      <!-- Card 5 — Node.js -->
+      <div class="course-card">
+        <div class="card-header" style="background: var(--lavender);">
+          <div class="card-icon">🟢</div>
+          <div>
+            <div class="card-title">Node.js</div>
+            <span class="badge badge-inter">Intermediate</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Take JavaScript to the server. Build REST APIs, handle files, manage databases, and deploy apps.</p>
+          <div class="card-meta">
+            <span>⏱ 7 Weeks</span>
+            <span>📚 32 Lessons</span>
+          </div>
+          <button class="btn-card" onclick="enroll('Node.js')">Enroll Now</button>
+        </div>
+      </div>
+
+      <!-- Card 6 — Java -->
+      <div class="course-card">
+        <div class="card-header" style="background: var(--peach);">
+          <div class="card-icon">☕</div>
+          <div>
+            <div class="card-title">Java</div>
+            <span class="badge badge-inter">Intermediate</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Learn Object-Oriented Programming the classic way. Classes, inheritance, interfaces, and collections.</p>
+          <div class="card-meta">
+            <span>⏱ 9 Weeks</span>
+            <span>📚 40 Lessons</span>
+          </div>
+          <button class="btn-card" onclick="enroll('Java')">Enroll Now</button>
+        </div>
+      </div>
+
+      <!-- Card 7 — SQL & Databases -->
+      <div class="course-card">
+        <div class="card-header" style="background: var(--sky);">
+          <div class="card-icon">🗄️</div>
+          <div>
+            <div class="card-title">SQL & Databases</div>
+            <span class="badge badge-advanced">Advanced</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Design schemas, write complex queries, and learn MySQL, PostgreSQL, and basic database administration.</p>
+          <div class="card-meta">
+            <span>⏱ 6 Weeks</span>
+            <span>📚 28 Lessons</span>
+          </div>
+          <button class="btn-card" onclick="enroll('SQL & Databases')">Enroll Now</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       CONTACT SECTION
+       ============================================= -->
+  <section id="contact">
+
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-wrapper">
+
+      <!-- Contact info -->
+      <div class="contact-info">
+        <h3>We'd love to hear from you!</h3>
+        <p>
+          Have a question about a course? Want to know more about Dev.Class?
+          Fill out the form and we'll get back to you within 24 hours.
+        </p>
+
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <span>hello@devclass.edu</span>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <span>123 Code Street, Tech City</span>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <span>Mon – Fri, 9am – 6pm</span>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <form class="contact-form" id="contactForm" novalidate>
+
+        <!-- Name field -->
+        <div class="form-group">
+          <label for="name">Full Name <span>*</span></label>
+          <input type="text" id="name" placeholder="e.g. Priya Sharma" />
+          <p class="error-msg" id="nameError">⚠️ Please enter your name.</p>
+        </div>
+
+        <!-- Email field -->
+        <div class="form-group">
+          <label for="email">Email Address <span>*</span></label>
+          <input type="email" id="email" placeholder="e.g. priya@email.com" />
+          <p class="error-msg" id="emailError">⚠️ Please enter a valid email address.</p>
+        </div>
+
+        <!-- Message field -->
+        <div class="form-group">
+          <label for="message">Message <span>*</span></label>
+          <textarea id="message" rows="5" placeholder="Tell us what you'd like to know..."></textarea>
+          <p class="error-msg" id="messageError">⚠️ Please write a message before submitting.</p>
+        </div>
+
+        <!-- Submit button -->
+        <button type="submit" class="btn-submit">Send Message →</button>
+
+      </form>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer>
+    <p>© 2025 <strong>Dev.Class</strong> — Built with ❤️ for learners everywhere.</p>
+    <p style="margin-top:.4rem; font-size:.8rem;">Made as a school project · HTML · CSS · JavaScript</p>
+  </footer>
+
+
+  <!-- =============================================
+       JAVASCRIPT
+       ============================================= -->
+  <script>
+
+    // -----------------------------------------------
+    // 1. HAMBURGER MENU — show/hide nav on mobile
+    // -----------------------------------------------
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', function () {
+      // Toggle the 'open' class to show or hide the nav list
+      navLinks.classList.toggle('open');
+    });
+
+    // Close nav when a link is clicked (good UX on mobile)
+    navLinks.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+      });
+    });
+
+
+    // -----------------------------------------------
+    // 2. INTERACTIVE WELCOME BUTTON
+    //    Shows a friendly greeting message
+    // -----------------------------------------------
+    function showWelcome() {
+      alert('👋 Welcome to Dev for Development!\n\nWe\'re so glad you\'re here. Start your coding journey today — one line at a time! 🚀');
+    }
+
+
+    // -----------------------------------------------
+    // 3. ENROLL BUTTON on course cards
+    //    Shows which course was clicked
+    // -----------------------------------------------
+    function enroll(courseName) {
+      alert('🎉 Great choice!\n\nYou\'ve selected: ' + courseName + '\n\nRedirecting to enrollment... (This is a demo)');
+    }
+
+
+    // -----------------------------------------------
+    // 4. CONTACT FORM VALIDATION & SUBMISSION
+    // -----------------------------------------------
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', function (event) {
+      // Prevent the page from reloading (default form behaviour)
+      event.preventDefault();
+
+      // Get the values entered by the user (trim removes extra spaces)
+      var name    = document.getElementById('name').value.trim();
+      var email   = document.getElementById('email').value.trim();
+      var message = document.getElementById('message').value.trim();
+
+      // Get the error message elements
+      var nameError    = document.getElementById('nameError');
+      var emailError   = document.getElementById('emailError');
+      var messageError = document.getElementById('messageError');
+
+      // Reset previous errors — hide them all first
+      nameError.style.display    = 'none';
+      emailError.style.display   = 'none';
+      messageError.style.display = 'none';
+
+      // Track whether the form is valid
+      var isValid = true;
+
+      // --- Validate Name (must not be empty) ---
+      if (name === '') {
+        nameError.style.display = 'block'; // show error
+        isValid = false;
+      }
+
+      // --- Validate Email (must match basic email pattern) ---
+      // The regex checks for: something @ something . something
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email === '' || !emailPattern.test(email)) {
+        emailError.style.display = 'block';
+        isValid = false;
+      }
+
+      // --- Validate Message (must not be empty) ---
+      if (message === '') {
+        messageError.style.display = 'block';
+        isValid = false;
+      }
+
+      // --- If all fields are valid, show success message ---
+      if (isValid) {
+        alert('✅ Message sent successfully!\n\nThank you, ' + name + '! We\'ll reply to ' + email + ' within 24 hours.');
+
+        // Clear the form fields after successful submission
+        form.reset();
+      }
+    });
+
+  </script>
+
+</body>
+</html>
